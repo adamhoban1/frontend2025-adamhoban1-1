@@ -1,1 +1,13 @@
-<p>users works!</p>
+<h2>User List</h2>
+
+@if (user$ | async; as users) {
+
+<ul>
+  @for (user of users; track user.id) {
+  <li>{{ user.username }} {{ user.id }}</li>
+  }
+</ul>
+} @else {
+Loading users...
+
+}

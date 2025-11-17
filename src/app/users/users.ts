@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { User } from './user.interface';
+import { UserService } from './user.service';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-users',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './users.html',
   styleUrl: './users.scss',
 })
 export class Users {
+  service = inject(UserService)
+  private datasource = inject(UserService);
+  user$: Observable<User[]> = this.service.getUsers();
 
 }
