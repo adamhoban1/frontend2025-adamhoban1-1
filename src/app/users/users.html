@@ -3,8 +3,8 @@
 @if (user$ | async; as users) {
 
 <ul>
-  @for (user of users; track user.id) {
-  <li>{{ user.username }} {{ user.id }}</li>
+  @for (user of users; track user._id) {
+  <li>{{ user.username }} {{ user._id }}</li>
   }
 </ul>
 } @else {
