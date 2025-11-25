@@ -1,4 +1,31 @@
-<label for="username">User Name: </label>
-<input id="username" type="text" [formControl]="userName">
-<p>Current Value {{userName.value}}</p>
-<button type="button" (click)="updateName()">Update Name</button>
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+  <div>
+    <label for="name">Name: </label>
+    <input id="name" type="text" formControlName="name" />
+  </div>
+  <div>
+    <label for="phonenumber">
+      Phone Number </label>
+    <input type="tel" formControlName="phonenumber" id="phonenumber" />
+  </div>
+  <div>
+    <label for="" email>
+      Email: </label>
+    <input type="email" formControlName="email" id="email" />
+  </div>
+  <div>
+
+    <label for="dob">
+      Date of Birth (optional): </label>
+    <input type="date" formControlName="dob" id="dob" />
+
+  </div>
+  <button type="submit">Submit</button>
+<div>Values
+  <p>{{userForm.get('name')?.value}}</p>
+  <p>{{userForm.get('phonenumber')?.value}}</p>
+  <p>{{userForm.get('email')?.value}}</p>
+  <p>{{userForm.get('dob')?.value}}</p>
+</div>
+
+</form>
