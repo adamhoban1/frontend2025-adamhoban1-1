@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 
 @Component({
@@ -11,14 +11,15 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 export class TestForm {
     userName = new FormControl('Greetings');
 
-    userForm  = new FormGroup (
-      {
-        name: new FormControl(''),
-        phonenumber: new FormControl(''),
-        email: new FormControl(''),
-        dob: new FormControl(null)
-      }
-    );
+    private fb = new FormBuilder();
+
+    userForm = this.fb.group({
+      name: [''],
+      phonenumber: [''],
+      email: [],
+      dob: [null]
+    });
+
 
     
 
