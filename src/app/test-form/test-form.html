@@ -21,11 +21,25 @@
 
   </div>
   <button type="submit">Submit</button>
-<div>Values
-  <p>{{userForm.get('name')?.value}}</p>
-  <p>{{userForm.get('phonenumber')?.value}}</p>
-  <p>{{userForm.get('email')?.value}}</p>
-  <p>{{userForm.get('dob')?.value}}</p>
-</div>
+  <button type="button" (click)="addTag()">Add Tag</button>
+  <div>Values
+    <p>{{userForm.get('name')?.value}}</p>
+    <p>{{userForm.get('phonenumber')?.value}}</p>
+    <p>{{userForm.get('email')?.value}}</p>
+    <p>{{userForm.get('dob')?.value}}</p>
+  </div>
+  <div formArrayName="tags">
+
+    @for(tag of tags.controls;  track i ; let i=$index;
+
+    {
+    <div>
+      <label for="tag-{{i}}">Tag {{i+1}}:</label>
+      <input [formControlName]="i" placeholder="Enter tag" id="tag-{{i}}" />
+    </div>
+  }
+    <button type="button" (click)="addTag()">Add Tag</button>
+  </div>
+
 
 </form>

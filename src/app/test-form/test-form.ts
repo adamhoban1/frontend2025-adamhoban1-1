@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule } from '@angular/forms';
 
 
 @Component({
@@ -17,7 +17,8 @@ export class TestForm {
       name: [''],
       phonenumber: [''],
       email: [],
-      dob: [null]
+      dob: [null],
+      tags: this.fb.array([])
     });
 
 
@@ -30,6 +31,15 @@ export class TestForm {
     console.log('forms submitted with ');
     console.table(this.userForm.value);
   }
+  addTag(): void {
+    const tagControl = this.fb.control('');
+    this.tags.push(tagControl);
+  }
+
+  get tags(): FormArray {
+    return this.userForm.get('tags') as FormArray;
+  }
+
 
   
 
