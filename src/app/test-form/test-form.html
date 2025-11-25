@@ -1,0 +1,4 @@
+<label for="username">User Name: </label>
+<input id="username" type="text" [formControl]="userName">
+<p>Current Value {{userName.value}}</p>
+<button type="button" (click)="updateName()">Update Name</button>
