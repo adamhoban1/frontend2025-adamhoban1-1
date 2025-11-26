@@ -30,7 +30,9 @@
         <label for="tag-{{i}}">Tag {{i+1}}:</label>
         <input [formControlName]="i" placeholder="Enter tag" id="tag-{{i}}" />
       </div>
+      <button type="button" (click)="removeTag(i)">Remove Tag</button>
     }
+      
       <button type="button" (click)="addTag()">Add Tag</button>
   </div>
 
