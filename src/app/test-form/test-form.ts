@@ -1,0 +1,50 @@
+import { Component } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule } from '@angular/forms';
+
+
+@Component({
+  selector: 'app-test-form',
+  imports: [ReactiveFormsModule],
+  templateUrl: './test-form.html',
+  styleUrl: './test-form.scss',
+})
+export class TestForm {
+    userName = new FormControl('Greetings');
+
+    private fb = new FormBuilder();
+
+    userForm = this.fb.group({
+      name: [''],
+      phonenumber: [''],
+      email: [],
+      dob: [null],
+      tags: this.fb.array([])
+    });
+
+
+    
+
+    updateName() {
+    this.userName.setValue(this.userName.value + ' is the greatest');
+  }
+    onSubmit() {
+    console.log('forms submitted with ');
+    console.table(this.userForm.value);
+  }
+  addTag(): void {
+    const tagControl = this.fb.control('');
+    this.tags.push(tagControl);
+  }
+  removeTag(index: number): void {
+    this.tags.removeAt(index);
+  }
+
+  get tags(): FormArray {
+    return this.userForm.get('tags') as FormArray;
+  }
+
+
+  
+
+
+}

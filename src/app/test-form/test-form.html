@@ -1,0 +1,39 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+  <div>
+    <label for="name">Name: </label>
+    <input id="name" type="text" formControlName="name" />
+  </div>
+  <div>
+    <label for="phonenumber">
+      Phone Number </label>
+    <input type="tel" formControlName="phonenumber" id="phonenumber" />
+  </div>
+  <div>
+    <label for="" email>
+      Email: </label>
+    <input type="email" formControlName="email" id="email" />
+  </div>
+  <div>
+
+    <label for="dob">
+      Date of Birth (optional): </label>
+    <input type="date" formControlName="dob" id="dob" />
+
+  </div>
+  <button type="submit">Submit</button>
+  
+
+  <div formArrayName="tags">
+    @for(tag of tags.controls; track i ; let i=$index;) 
+    {
+      <div>
+        <label for="tag-{{i}}">Tag {{i+1}}:</label>
+        <input [formControlName]="i" placeholder="Enter tag" id="tag-{{i}}" />
+      </div>
+      <button type="button" (click)="removeTag(i)">Remove Tag</button>
+    }
+      
+      <button type="button" (click)="addTag()">Add Tag</button>
+  </div>
+
+</form>
