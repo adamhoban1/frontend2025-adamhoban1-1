@@ -35,6 +35,9 @@ export class TestForm {
     const tagControl = this.fb.control('');
     this.tags.push(tagControl);
   }
+  removeTag(index: number): void {
+    this.tags.removeAt(index);
+  }
 
   get tags(): FormArray {
     return this.userForm.get('tags') as FormArray;
