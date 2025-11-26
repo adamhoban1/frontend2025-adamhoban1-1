@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 
 
 @Component({
@@ -14,7 +14,7 @@ export class TestForm {
     private fb = new FormBuilder();
 
     userForm = this.fb.group({
-      name: [''],
+      name: ['', [Validators.required, Validators.minLength(3)]],
       phonenumber: [''],
       email: [],
       dob: [null],
