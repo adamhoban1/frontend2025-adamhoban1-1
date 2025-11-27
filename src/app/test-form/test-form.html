@@ -27,6 +27,19 @@
       name is required and must be at least 3 characters long.
     }
   </div>
+  <div>
+    @if (dob?.hasError('tooYoung'))
+    {You must be at least 18 years old.}
+  </div>
+  <div>
+    @if (dob?.hasError('invalidDate'))
+    {Must be a valid date.} 
+  </div>
+
+
+
+
+<div *ngIf="dob?.errors && (dob?.dirty || dob?.touched)"></div>
   
 
   <div formArrayName="tags">
