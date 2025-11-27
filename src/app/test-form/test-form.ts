@@ -1,18 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { minimumAgeValidator } from '../validators/minimumAgeValidator';
+import { CommonModule } from '@angular/common';
 
 
 @Component({
   selector: 'app-test-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './test-form.html',
   styleUrl: './test-form.scss',
 })
 export class TestForm {
     userName = new FormControl('Greetings');
 
-    private fb = new FormBuilder();
+    private fb = inject(FormBuilder);
+
 
     userForm = this.fb.group({
       name: [''],
