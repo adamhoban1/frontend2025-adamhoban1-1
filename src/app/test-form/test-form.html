@@ -5,9 +5,15 @@
     <mat-form-field appearance="fill">
       <mat-label> Name </mat-label>
       <input matInput id="name" type="text" formControlName="name" matInput />
-      <mat-error *ngIf="name?.invalid && name?.touched">
-        <mat-hint>is required and must be at least 3 characters long.</mat-hint> 
-      </mat-error>
+      @if (!name?.value){
+        <mat-hint>name Must be at least 3 chars</mat-hint>
+      }
+      @if (name?.hasError('required') ){
+        <mat-error>Name is required </mat-error>
+      }
+      @else if (name?.hasError('minLength')) {
+          <mat-error>Name Must be at least 3 chars </mat-error>
+      }
     </mat-form-field>
   </mat-card-content>
 
