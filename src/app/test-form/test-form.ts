@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { minimumAgeValidator } from '../validators/minimumAgeValidator';
 import { CommonModule } from '@angular/common';
@@ -9,6 +9,9 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
+import { User } from '../users/user.interface';
+import { UserService } from '../users/user.service';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -21,15 +24,27 @@ export class TestForm {
     userName = new FormControl('Greetings');
 
     private fb = inject(FormBuilder);
+    private userService = inject(UserService);
+    private router = inject(Router);
+
+    user = input<User | undefined>();
 
 
-    userForm = this.fb.group({
-      name: [''],
+    userForm: FormGroup;
+
+  constructor() {
+    if (this.user()) {
+      console.log(this.user()?.username || "no user");
+    }
+    this.userForm = this.fb.group({
+      username: [''],
+      password: [''],
       phonenumber: [''],
-      email: [],
-      dob: [null, [minimumAgeValidator(18)]],
-      tags: this.fb.array([])
+      email: ['']
     });
+  }
+
+    
 
 
     
@@ -40,24 +55,25 @@ export class TestForm {
     onSubmit() {
     console.log('forms submitted with ');
     console.table(this.userForm.value);
+    this.createnew(this.userForm.value as User)
   }
-  addTag(): void {
-    const tagControl = this.fb.control('');
-    this.tags.push(tagControl);
-  }
-  removeTag(index: number): void {
-    this.tags.removeAt(index);
+  createnew(formValues: User) {
+    this.userService.addUser({...formValues}).subscribe({
+      next: response => {
+        this.router.navigateByUrl('/user-list');
+      },
+      error: err => {
+        console.error('Error creating user:', err);
+      }
+    });
+
   }
 
-  get tags(): FormArray {
-    return this.userForm.get('tags') as FormArray;
+  get username() {
+    return this.userForm.get('username');
   }
-  get name() { 
-    return this.userForm.get('name');
-  }
-  get dob() {
-    return this.userForm.get('dob');
-  }
+    
+
   
 
 
