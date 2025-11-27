@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
+import { minimumAgeValidator } from '../validators/minimumAgeValidator';
 
 
 @Component({
@@ -17,7 +18,7 @@ export class TestForm {
       name: [''],
       phonenumber: [''],
       email: [],
-      dob: [null],
+      dob: [null, [minimumAgeValidator(18)]],
       tags: this.fb.array([])
     });
 
@@ -42,6 +43,13 @@ export class TestForm {
   get tags(): FormArray {
     return this.userForm.get('tags') as FormArray;
   }
+  get name() { 
+    return this.userForm.get('name');
+  }
+  get dob() {
+    return this.userForm.get('dob');
+  }
+  
 
 
   
