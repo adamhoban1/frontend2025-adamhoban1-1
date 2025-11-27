@@ -14,7 +14,7 @@ export class TestForm {
     private fb = new FormBuilder();
 
     userForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
+      name: [''],
       phonenumber: [''],
       email: [],
       dob: [null],
@@ -42,6 +42,10 @@ export class TestForm {
   get tags(): FormArray {
     return this.userForm.get('tags') as FormArray;
   }
+  get name() { 
+    return this.userForm.get('name');
+  }
+  
 
 
   
