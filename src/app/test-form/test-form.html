@@ -45,7 +45,7 @@
 
 
 
-  <button type="submit" [disabled]="userForm.invalid">Submit</button>
+  <button type="submit" mat-button [disabled]="userForm.invalid">Submit</button>
   <div>
     @if (name?.invalid && name?.touched) 
     {
@@ -64,10 +64,10 @@
         <label for="tag-{{i}}">Tag {{i+1}}:</label>
         <input [formControlName]="i" placeholder="Enter tag" id="tag-{{i}}" />
       </div>
-      <button type="button" (click)="removeTag(i)">Remove Tag</button>
+      <button type="button "mat-button (click)="removeTag(i)">Remove Tag</button>
     }
       
-      <button type="button" (click)="addTag()">Add Tag</button>
+      <button type="button" mat-button (click)="addTag()">Add Tag</button>
   </div>
 
 </form>
