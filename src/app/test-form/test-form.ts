@@ -1,18 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { minimumAgeValidator } from '../validators/minimumAgeValidator';
+import { CommonModule } from '@angular/common';
+import { MatInputModule, } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatCardModule } from '@angular/material/card';
 
 
 @Component({
   selector: 'app-test-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule, MatInputModule, MatButtonModule, MatIconModule, MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatCardModule],
   templateUrl: './test-form.html',
   styleUrl: './test-form.scss',
 })
 export class TestForm {
     userName = new FormControl('Greetings');
 
-    private fb = new FormBuilder();
+    private fb = inject(FormBuilder);
+
 
     userForm = this.fb.group({
       name: [''],
