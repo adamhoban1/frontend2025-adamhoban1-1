@@ -4,10 +4,11 @@ import { AsyncPipe } from '@angular/common';
 import { UserService } from '../users/user.service';
 import { Observable } from 'rxjs';
 import { User } from '../users/user.interface';
+import { MatAnchor } from "@angular/material/button";
 
 @Component({
   selector: 'app-user-details-component',
-  imports: [RouterModule, AsyncPipe],
+  imports: [RouterModule, AsyncPipe, MatAnchor],
   templateUrl: './user-details-component.html',
   styleUrl: './user-details-component.scss',
 })
@@ -24,6 +25,19 @@ export class UserDetailsComponent {
     
     if (this.id) {
       this.user$ = this.userService.getUserById(this.id);
+    }
+  }
+  deleteUser(): void {
+    if (this.id) {
+      this.userService.deleteUser(this.id).subscribe({
+        next: Response => {
+          this.router.navigateByUrl('/user-list')
+        },
+        error: (err : Error) => {
+          console.error('Error deleting user:', err);
+        }
+
+      });
     }
   }
   
