@@ -30,6 +30,10 @@ export class UserDetailsComponent {
     }
   }
   deleteUser(): void {
+    var result = confirm("Are you sure you want to delete this user?");
+    if (!result) {
+      return;
+    }
     if (this.id) {
       this.userService.deleteUser(this.id).subscribe({
         next: Response => {
