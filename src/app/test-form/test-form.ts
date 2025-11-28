@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, effect } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { minimumAgeValidator } from '../validators/minimumAgeValidator';
 import { CommonModule } from '@angular/common';
@@ -21,7 +21,6 @@ import { Router } from '@angular/router';
   styleUrl: './test-form.scss',
 })
 export class TestForm {
-    userName = new FormControl('Greetings');
 
     private fb = inject(FormBuilder);
     private userService = inject(UserService);
@@ -42,21 +41,38 @@ export class TestForm {
       phonenumber: [''],
       email: ['']
     });
+
+    effect(() => {
+      const user = this.user();
+      if (user) {
+        this.userForm.patchValue({
+          username: user.username,
+          password: user.password,
+          phonenumber: user.phonenumber,
+          email: user.email
+        });
+      }
+    });
   }
+  
 
     
 
 
     
 
-    updateName() {
-    this.userName.setValue(this.userName.value + ' is the greatest');
-  }
+
     onSubmit() {
     console.log('forms submitted with ');
     console.table(this.userForm.value);
-    this.createnew(this.userForm.value as User)
+    const currentUser = this.user();
+    if (!currentUser || !currentUser._id) {
+      this.createnew(this.userForm.value as User)
+    } else {
+      this.updateUser(currentUser._id, this.userForm.value as User)
+    }
   }
+
   createnew(formValues: User) {
     this.userService.addUser({...formValues}).subscribe({
       next: response => {
@@ -64,6 +80,17 @@ export class TestForm {
       },
       error: err => {
         console.error('Error creating user:', err);
+      }
+    });
+
+  }
+  updateUser(id: string, formValues: User) {
+    this.userService.updateUser(id, {...formValues}).subscribe({
+      next: response => {
+        this.router.navigateByUrl('/user-list');
+      },
+      error: err => {
+        console.error('Error updating user:', err);
       }
     });
 

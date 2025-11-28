@@ -1,14 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { UserService } from '../users/user.service';
 import { Observable } from 'rxjs';
 import { User } from '../users/user.interface';
 import { MatAnchor } from "@angular/material/button";
+import { TestForm} from '../test-form/test-form';
 
 @Component({
   selector: 'app-user-details-component',
-  imports: [RouterModule, AsyncPipe, MatAnchor],
+  imports: [RouterModule, AsyncPipe, MatAnchor, TestForm, DatePipe],
   templateUrl: './user-details-component.html',
   styleUrl: './user-details-component.scss',
 })
@@ -18,6 +19,7 @@ export class UserDetailsComponent {
   private router = inject(Router);
 
   id: string = "";
+  showForm: boolean = false;
   user$: Observable<User> | undefined;
 
   ngOnInit(): void {
@@ -39,6 +41,9 @@ export class UserDetailsComponent {
 
       });
     }
+  }
+  editUser(): void {
+    this.showForm = true;
   }
   
 }
