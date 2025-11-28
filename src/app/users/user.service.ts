@@ -22,13 +22,16 @@ export class UserService {
       catchError(this.handleError)
     );
   }
-  updateUser(id: string, user: User): Observable<User> {
-    console.log('Updating user with ID:', id, 'and data:', user);
-    let url = `${this.apiUrl}/${id}`;
-    return this.http.put<User>(url, user).pipe(
-      catchError(this.handleError)
-    )
-  }
+updateUser(id: string, user: User): Observable<any> {
+  console.log('Updating user with ID:', id, 'and data:', user);
+  
+  const url = `${this.apiUrl}/${id}`;
+
+  return this.http.put(url, user, { responseType: 'text' }).pipe(//used co-pilot to fix json parse error
+    catchError(this.handleError)
+  );
+}
+
   deleteUser(id: string) {
     console.log('Deleting user with ID:', id);
     let url = `${this.apiUrl}/${id}`;
