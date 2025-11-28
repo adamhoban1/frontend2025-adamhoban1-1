@@ -1,0 +1,17 @@
+@if (user$ | async; as user)
+{
+
+@if (!showForm) {
+    {{user.username}}
+    {{user.email}}
+    {{user._id}}
+}
+@else {
+    <app-test-form [user]=user></app-test-form>
+}
+
+
+<button mat-flat-button color="error" (click)="deleteUser()">delete</button>
+<button mat-flat-button (click)="editUser()">edit</button>
+
+}

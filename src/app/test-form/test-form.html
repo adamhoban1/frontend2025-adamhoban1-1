@@ -3,23 +3,28 @@
   
   <mat-card-content>
     <mat-form-field appearance="fill">
-      <mat-label> Name </mat-label>
-      <input matInput id="name" type="text" formControlName="name" matInput />
-      @if (!name?.value){
-        <mat-hint>name Must be at least 3 chars</mat-hint>
+      <mat-label> username </mat-label>
+      <input matInput id="username" type="text" formControlName="username" matInput />
+      @if (!username?.value){
+        <mat-hint>username Must be at least 3 chars</mat-hint>
       }
-      @if (name?.hasError('required') ){
-        <mat-error>Name is required </mat-error>
+      @if (username?.hasError('required') ){
+        <mat-error>username is required </mat-error>
       }
-      @else if (name?.hasError('minLength')) {
-          <mat-error>Name Must be at least 3 chars </mat-error>
+      @else if (username?.hasError('minLength')) {
+          <mat-error>username Must be at least 3 chars </mat-error>
       }
     </mat-form-field>
   </mat-card-content>
-
+  <mat-card-content>
+      <mat-form-field appearance="fill">
+        <mat-label>password </mat-label>
+        <input matInput type="password" formControlName="password" id="password" />
+      </mat-form-field>
+  </mat-card-content>
   <mat-card-content>
     <mat-form-field appearance="fill">
-      <mat-label>Phone Number </mat-label>
+      <mat-label>phonenumber </mat-label>
       <input matInput type="tel" formControlName="phonenumber" id="phonenumber" />
     </mat-form-field>
   </mat-card-content>
@@ -29,45 +34,12 @@
       <input matInput type="email" formControlName="email" id="email" />
     </mat-form-field>
   </mat-card-content>
-  <mat-card-content>
-    <mat-form-field appearance="fill">
-      <mat-label>Date of Birth (optional) </mat-label>
-      <input matInput type="date" formControlName="dob" id="dob" />
-      <mat-error *ngIf="dob?.hasError('tooYoung')">
-        <mat-hint>You must be at least 18 years old.</mat-hint>
-      </mat-error>
-      <mat-error *ngIf="dob?.hasError('invalidDate')">
-        <mat-hint>Must be a valid date.</mat-hint>
-      </mat-error>
-    </mat-form-field>
-  </mat-card-content>
-
-
-
-
-  <button type="submit" mat-button [disabled]="userForm.invalid">Submit</button>
-  <div>
-    @if (name?.invalid && name?.touched) 
-    {
-      name is required and must be at least 3 characters long.
-    }
-  </div>
-
-
-<div *ngIf="dob?.errors && (dob?.dirty || dob?.touched)"></div>
   
 
-  <div formArrayName="tags">
-    @for(tag of tags.controls; track i ; let i=$index;) 
-    {
-      <div>
-        <label for="tag-{{i}}">Tag {{i+1}}:</label>
-        <input [formControlName]="i" placeholder="Enter tag" id="tag-{{i}}" />
-      </div>
-      <button type="button "mat-button (click)="removeTag(i)">Remove Tag</button>
-    }
-      
-      <button type="button" mat-button (click)="addTag()">Add Tag</button>
-  </div>
+
+
+
+  <button  mat-button ="userForm.invalid">Submit</button>
+
 
 </form>

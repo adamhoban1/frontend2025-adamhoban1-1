@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input, effect } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { minimumAgeValidator } from '../validators/minimumAgeValidator';
 import { CommonModule } from '@angular/common';
@@ -9,6 +9,9 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
+import { User } from '../users/user.interface';
+import { UserService } from '../users/user.service';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -18,46 +21,86 @@ import { MatCardModule } from '@angular/material/card';
   styleUrl: './test-form.scss',
 })
 export class TestForm {
-    userName = new FormControl('Greetings');
 
     private fb = inject(FormBuilder);
+    private userService = inject(UserService);
+    private router = inject(Router);
+
+    user = input<User | undefined>();
 
 
-    userForm = this.fb.group({
-      name: [''],
+    userForm: FormGroup;
+
+  constructor() {
+    if (this.user()) {
+      console.log(this.user()?.username || "no user");
+    }
+    this.userForm = this.fb.group({
+      username: [''],
+      password: [''],
       phonenumber: [''],
-      email: [],
-      dob: [null, [minimumAgeValidator(18)]],
-      tags: this.fb.array([])
+      email: ['']
     });
+
+    effect(() => {
+      const user = this.user();
+      if (user) {
+        this.userForm.patchValue({
+          username: user.username,
+          password: user.password,
+          phonenumber: user.phonenumber,
+          email: user.email
+        });
+      }
+    });
+  }
+  
+
+    
 
 
     
 
-    updateName() {
-    this.userName.setValue(this.userName.value + ' is the greatest');
-  }
+
     onSubmit() {
     console.log('forms submitted with ');
     console.table(this.userForm.value);
-  }
-  addTag(): void {
-    const tagControl = this.fb.control('');
-    this.tags.push(tagControl);
-  }
-  removeTag(index: number): void {
-    this.tags.removeAt(index);
+    const currentUser = this.user();
+    if (!currentUser || !currentUser._id) {
+      this.createnew(this.userForm.value as User)
+    } else {
+      this.updateUser(currentUser._id, this.userForm.value as User)
+    }
   }
 
-  get tags(): FormArray {
-    return this.userForm.get('tags') as FormArray;
+  createnew(formValues: User) {
+    this.userService.addUser({...formValues}).subscribe({
+      next: response => {
+        this.router.navigateByUrl('/user-list');
+      },
+      error: err => {
+        console.error('Error creating user:', err);
+      }
+    });
+
   }
-  get name() { 
-    return this.userForm.get('name');
+  updateUser(id: string, formValues: User) {
+    this.userService.updateUser(id, {...formValues}).subscribe({
+      next: response => {
+        this.router.navigateByUrl('/user-list');
+      },
+      error: err => {
+        console.error('Error updating user:', err);
+      }
+    });
+
   }
-  get dob() {
-    return this.userForm.get('dob');
+
+  get username() {
+    return this.userForm.get('username');
   }
+    
+
   
 
 
