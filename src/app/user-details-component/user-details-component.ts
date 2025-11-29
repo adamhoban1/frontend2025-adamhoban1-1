@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
 import { User } from '../users/user.interface';
 import { MatAnchor } from "@angular/material/button";
 import { TestForm} from '../test-form/test-form';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-user-details-component',
@@ -14,6 +16,7 @@ import { TestForm} from '../test-form/test-form';
   styleUrl: './user-details-component.scss',
 })
 export class UserDetailsComponent {
+  public dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
   private router = inject(Router);
@@ -29,25 +32,25 @@ export class UserDetailsComponent {
       this.user$ = this.userService.getUserById(this.id);
     }
   }
-  deleteUser(): void {
-    var result = confirm("Are you sure you want to delete this user?");
-    if (!result) {
-      return;
-    }
-    if (this.id) {
-      this.userService.deleteUser(this.id).subscribe({
-        next: Response => {
-          this.router.navigateByUrl('/user-list')
-        },
-        error: (err : Error) => {
-          console.error('Error deleting user:', err);
-        }
-
-      });
-    }
+  deleteUser() {
+    this.openConfirmDeleteDialog();
   }
   editUser(): void {
     this.showForm = true;
   }
-  
+  openConfirmDeleteDialog(): void {
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      width: '300px',
+      data: {
+        title: 'Confirm Deletion',
+        message: 'Are you sure you want to delete this user?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe((result: any) => {
+      if (result) {
+        this.deleteUser();
+      }
+    });
+  }
 }
