@@ -5,6 +5,7 @@ import { TestForm } from './test-form/test-form';
 import { UserDetailsComponent } from './user-details-component/user-details-component';
 import { Auctions } from './auctions/auctions';
 import { AuctionForm } from './auction-form/auction-form';
+import { Auctiondetails } from './auctiondetails/auctiondetails';
 
 export const routes: Routes = [
     {path: '', component: Home},
@@ -14,4 +15,5 @@ export const routes: Routes = [
     {path: 'user-details/:id', component: UserDetailsComponent},
     {path: 'auctions', component: Auctions},
     {path: 'auction-form', component: AuctionForm},
+    {path: 'auction-details/:id', component: Auctiondetails}
 ];
