@@ -10,11 +10,38 @@ import { environment } from '../../environments/environment';
 export class AuctionService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/auctions`;
+
   getAuctions(): Observable<Auction[]> {
     return this.http.get<Auction[]>(this.apiUrl).pipe(
       retry(3),
       catchError(this.handleError)
+    )
+  }
+
+  getAuctionById(id: string): Observable<Auction> {
+    return this.http.get<Auction>(`${this.apiUrl}/${id}`).pipe(
+      retry(3),
+      catchError(this.handleError)
     );
+  }
+  createAuction(auction: Auction): Observable<Auction> {
+    return this.http.post<Auction>(this.apiUrl, auction).pipe(
+      catchError(this.handleError)
+    )
+  }
+  updateAuction(id: string, auction: Auction): Observable<any> {
+    console.log('Updating auction with ID:', id, 'and data:', auction);
+    const url = `${this.apiUrl}/${id}`;
+    return this.http.put(url, auction, { responseType: 'text' }).pipe(
+      catchError(this.handleError)
+    );
+  }
+  deleteAuction(id: string) {
+    console.log('Deleting auction with ID:', id);
+    let url = `${this.apiUrl}/${id}`;
+    return this.http.delete<Auction>(url).pipe(
+      catchError(this.handleError)
+    )
   }
 
   private handleError(error: HttpErrorResponse) {

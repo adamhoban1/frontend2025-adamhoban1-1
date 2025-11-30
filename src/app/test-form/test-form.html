@@ -6,7 +6,7 @@
       <mat-label> username </mat-label>
       <input matInput id="username" type="text" formControlName="username" matInput />
       @if (!username?.value){
-        <mat-hint>username Must be at least 3 chars</mat-hint>
+        <mat-hint>username Must be filled</mat-hint>
       }
       @if (username?.hasError('required') ){
         <mat-error>username is required </mat-error>
