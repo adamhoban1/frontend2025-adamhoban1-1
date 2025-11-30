@@ -1,16 +1,35 @@
 <h2>User List</h2>
 
+<div class="container responsive-grid">
+
 @if (user$ | async; as users) {
 
-<ul>
+
+
+
   @for (user of users; track user._id) {
-  <li>{{ user.username }} {{ user._id }}</li>
-  <a 
-  [routerLink]="['/user-details', user._id]">View Details</a>
+    <mat-card>
+      <mat-card-content>
+        <strong>username: {{ user.username }}</strong>
+      </mat-card-content>
+      <mat-card-content>
+        Email: {{ user.email }}
+      </mat-card-content>
+      <mat-card-content>
+        phone: {{ user.phonenumber }}
+      </mat-card-content>
+
+      <mat-card-content>
+      <a 
+      [routerLink]="['/user-details', user._id]">View Details</a>
+    </mat-card-content>
+
+
+    </mat-card>
   }
-</ul>
 } @else {
 Loading users...
   <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
 
 }
+</div>

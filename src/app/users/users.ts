@@ -5,10 +5,12 @@ import { UserService } from './user.service';
 import { AsyncPipe } from '@angular/common';
 import { RouterModule } from '@angular/router'; 
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-users',
-  imports: [AsyncPipe, RouterModule, MatProgressSpinnerModule],
+  imports: [AsyncPipe, RouterModule, MatProgressSpinnerModule, MatCardModule, MatButtonModule],
   templateUrl: './users.html',
   styleUrl: './users.scss',
 })

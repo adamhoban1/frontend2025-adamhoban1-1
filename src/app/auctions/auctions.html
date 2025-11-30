@@ -1,14 +1,31 @@
 <p>auction list</p>
 
+<div class="container responsive-grid">
+
 @if (auction$ | async; as auctions) {
-  <ul>
+  
     @for (auction of auctions; track auction._id) {
-      <li>{{ auction.itemName }} {{ auction.currenthighestbid}}</li>
-      <a 
-      [routerLink]="['/auction-details', auction._id]">Details</a>
+
+      <mat-card>
+        <mat-card-content>
+
+          
+          <strong>{{ auction.itemName }}</strong> 
+        </mat-card-content>
+        <mat-card-content>
+          Current Bid: <span class="price">€{{ auction.currenthighestbid ?? auction.startingbid }}</span> 
+        </mat-card-content>
+        <mat-card-content>
+          End Date: <time>{{ auction.enddate | date:'short' }}</time>
+        </mat-card-content>
+        <mat-card-content>
+          <a  matButton color="primary"
+          [routerLink]="['/auction-details', auction._id]">Details</a>
+        </mat-card-content>
+      </mat-card>
     }
-  </ul>
 } @else {
   <p>Loading auctions...</p>
   <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
 }
+</div>
