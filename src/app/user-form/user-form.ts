@@ -36,7 +36,7 @@ export class userForm {
       console.log(this.user()?.username || "no user");
     }
     this.userForm = this.fb.group({
-      username: ['' , [Validators.required, Validators.minLength(3)]],
+      username: ['' , [Validators.required, Validators.minLength(1), Validators.pattern(/^[a-zA-ZÀ-ÿ0-9'_-]+$/)]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       phonenumber: ['', [Validators.required, Validators.pattern(/^08[3-9]\d{7}$/)]],
       email: ['', [Validators.required, Validators.email]],
