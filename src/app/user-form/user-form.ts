@@ -15,12 +15,12 @@ import { Router } from '@angular/router';
 
 
 @Component({
-  selector: 'app-test-form',
+  selector: 'app-user-form',
   imports: [ReactiveFormsModule, CommonModule, MatInputModule, MatButtonModule, MatIconModule, MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatCardModule],
-  templateUrl: './test-form.html',
-  styleUrl: './test-form.scss',
+  templateUrl: './user-form.html',
+  styleUrl: './user-form.scss',
 })
-export class TestForm {
+export class userForm {
 
     private fb = inject(FormBuilder);
     private userService = inject(UserService);
