@@ -5,14 +5,14 @@ import { UserService } from '../users/user.service';
 import { Observable } from 'rxjs';
 import { User } from '../users/user.interface';
 import { MatAnchor } from "@angular/material/button";
-import { TestForm} from '../test-form/test-form';
+import { userForm} from '../user-form/user-form';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-user-details-component',
-  imports: [RouterModule, AsyncPipe, MatAnchor, TestForm],
+  imports: [RouterModule, AsyncPipe, MatAnchor, userForm],
   templateUrl: './user-details-component.html',
   styleUrl: './user-details-component.scss',
 })

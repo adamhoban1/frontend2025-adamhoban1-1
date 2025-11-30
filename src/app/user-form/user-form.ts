@@ -15,12 +15,12 @@ import { Router } from '@angular/router';
 
 
 @Component({
-  selector: 'app-test-form',
+  selector: 'app-user-form',
   imports: [ReactiveFormsModule, CommonModule, MatInputModule, MatButtonModule, MatIconModule, MatDatepickerModule, MatNativeDateModule, MatFormFieldModule, MatCardModule],
-  templateUrl: './test-form.html',
-  styleUrl: './test-form.scss',
+  templateUrl: './user-form.html',
+  styleUrl: './user-form.scss',
 })
-export class TestForm {
+export class userForm {
 
     private fb = inject(FormBuilder);
     private userService = inject(UserService);
@@ -36,10 +36,10 @@ export class TestForm {
       console.log(this.user()?.username || "no user");
     }
     this.userForm = this.fb.group({
-      username: [''],
-      password: [''],
-      phonenumber: [''],
-      email: ['']
+      username: ['' , [Validators.required, Validators.minLength(1), Validators.pattern(/^[a-zA-ZÀ-ÿ0-9'_-]+$/)]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      phonenumber: ['', [Validators.required, Validators.pattern(/^08[3-9]\d{7}$/)]],
+      email: ['', [Validators.required, Validators.email]],
     });
 
     effect(() => {
