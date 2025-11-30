@@ -11,6 +11,7 @@ import { MatCardModule } from '@angular/material/card';
 import { Router } from '@angular/router';
 import { Auction } from '../auctions/auction.interface';
 import { AuctionService } from '../auctions/auction.service';
+import { V } from '@angular/cdk/keycodes';
 
 @Component({
   selector: 'app-auction-form',
@@ -32,12 +33,12 @@ export class AuctionForm {
       console.log(this.auction()?.itemName || "no auction");
     }
     this.auctionForm = this.fb.group({
-      itemName: ['', Validators.required],
-      description: ['', Validators.required],
+      itemName: ['', [Validators.required, Validators.pattern(/^[a-zA-ZÀ-ÿ0-9' _-]+$/)]],
+      description: ['', Validators.minLength(1)],
       startingbid: ['', [Validators.required, Validators.min(0)]],
       enddate: ['', Validators.required],
-      sellerId: ['68f4e75b4bc66fd8978eee73', Validators.required],
-      status: ['open', Validators.required],
+      sellerId: ['68f4e75b4bc66fd8978eee73', [Validators.required, Validators.minLength(24)]],
+      status: ['open', [Validators.required, Validators.pattern(/^(open|closed)$/)]],
     });
     effect(() => {
       const auction = this.auction();
