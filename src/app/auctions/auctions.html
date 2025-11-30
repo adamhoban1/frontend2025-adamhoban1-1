@@ -1,1 +1,13 @@
-<p>auctions works!</p>
+<p>auction list</p>
+
+@if (auction$ | async; as auctions) {
+  <ul>
+    @for (auction of auctions; track auction._id) {
+      <li>{{ auction.itemName }} {{ auction.currenthighestbid}}</li>
+      <a 
+      [routerLink]="['/auction-details', auction._id]">Details</a>
+    }
+  </ul>
+} @else {
+  <p>Loading auctions...</p>
+}

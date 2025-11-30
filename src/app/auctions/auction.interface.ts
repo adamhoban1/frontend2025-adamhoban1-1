@@ -1,4 +1,4 @@
-export interface AuctionInterface {
+export interface Auction {
         _id?: string;
         itemName: string;
         description: string;

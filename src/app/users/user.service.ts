@@ -10,6 +10,7 @@ import { environment } from '../../environments/environment';
 export class UserService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/users`
+  
   getUsers(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl).pipe(
       retry(3),
