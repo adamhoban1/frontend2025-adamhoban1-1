@@ -36,10 +36,10 @@ export class userForm {
       console.log(this.user()?.username || "no user");
     }
     this.userForm = this.fb.group({
-      username: [''],
-      password: [''],
-      phonenumber: [''],
-      email: ['']
+      username: ['' , [Validators.required, Validators.minLength(3)]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      phonenumber: ['', [Validators.required, Validators.pattern(/^08[3-9]\d{7}$/)]],
+      email: ['', [Validators.required, Validators.email]],
     });
 
     effect(() => {

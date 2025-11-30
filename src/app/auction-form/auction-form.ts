@@ -32,12 +32,12 @@ export class AuctionForm {
       console.log(this.auction()?.itemName || "no auction");
     }
     this.auctionForm = this.fb.group({
-      itemName: [''],
-      description: [''],
-      startingbid: [''],
-      enddate: [''],
-      sellerId: ['68f4e75b4bc66fd8978eee73'],
-      status: ['open']
+      itemName: ['', Validators.required],
+      description: ['', Validators.required],
+      startingbid: ['', [Validators.required, Validators.min(0)]],
+      enddate: ['', Validators.required],
+      sellerId: ['68f4e75b4bc66fd8978eee73', Validators.required],
+      status: ['open', Validators.required],
     });
     effect(() => {
       const auction = this.auction();
