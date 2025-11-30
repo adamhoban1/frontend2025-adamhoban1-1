@@ -17,3 +17,5 @@ export const routes: Routes = [
     {path: 'auction-form', component: AuctionForm},
     {path: 'auction-details/:id', component: Auctiondetails}
 ];
+
+

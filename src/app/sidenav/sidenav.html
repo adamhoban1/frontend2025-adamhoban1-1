@@ -1,0 +1,28 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- Side navigation drawer -->
+    <mat-sidenav #drawer mode="side" class="sidenav" fixedInViewport>
+    <mat-nav-list>
+    <a mat-list-item (click)="router.navigate(['/home']); drawer.close()">Home</a><!-- Added drawer.close() to close the sidenav after navigation -->
+    <a mat-list-item (click)="router.navigate(['/auctions']); drawer.close()">Auctions</a>
+    <a mat-list-item (click)="router.navigate(['/auction-form']); drawer.close()">Create Auction</a>
+    <a mat-list-item (click)="router.navigate(['/user-list']); drawer.close()">Users</a>
+    <a mat-list-item (click)="router.navigate(['/user-form']); drawer.close()">Create User</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Main content -->
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Auction App</span>
+    </mat-toolbar>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
