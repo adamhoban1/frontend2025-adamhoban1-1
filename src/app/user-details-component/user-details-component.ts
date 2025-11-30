@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { UserService } from '../users/user.service';
 import { Observable } from 'rxjs';
 import { User } from '../users/user.interface';
@@ -8,14 +8,16 @@ import { MatAnchor } from "@angular/material/button";
 import { TestForm} from '../test-form/test-form';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-user-details-component',
-  imports: [RouterModule, AsyncPipe, MatAnchor, TestForm, DatePipe],
+  imports: [RouterModule, AsyncPipe, MatAnchor, TestForm],
   templateUrl: './user-details-component.html',
   styleUrl: './user-details-component.scss',
 })
 export class UserDetailsComponent {
+  private snackBar = inject(MatSnackBar);
   public dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
@@ -35,6 +37,20 @@ export class UserDetailsComponent {
   deleteUser() {
     this.openConfirmDeleteDialog();
   }
+  deleteItem(): void {
+    if (this.id) {
+      this.userService.deleteUser(this.id).subscribe({
+        next: Response => {
+          this.router.navigateByUrl('/user-list')
+        },
+        error: (err : Error) => {
+          console.error('Error deleting user:', err);
+          this.openErrorSnackbar('Error deleting user: ' + err.message);
+        }
+
+      });
+    }
+  }
   editUser(): void {
     this.showForm = true;
   }
@@ -47,10 +63,18 @@ export class UserDetailsComponent {
       }
     });
 
+  
+
     dialogRef.afterClosed().subscribe((result: any) => {
       if (result) {
-        this.deleteUser();
+        this.deleteItem();
       }
+    });
+  }
+  openErrorSnackbar(message: string): void {
+    this.snackBar.open(message, 'Close', {
+      duration: 15000,
+      panelClass: ['error-snackbar']
     });
   }
 }
