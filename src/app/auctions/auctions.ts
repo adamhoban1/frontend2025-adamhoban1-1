@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuctionService } from './auction.service';
+import { Observable } from 'rxjs';
+import { Auction } from './auction.interface';
+import { AsyncPipe } from '@angular/common';
+import { RouterModule } from '@angular/router'; 
 
 @Component({
   selector: 'app-auctions',
-  imports: [],
+  imports: [AsyncPipe, RouterModule],
   templateUrl: './auctions.html',
   styleUrl: './auctions.scss',
 })
 export class Auctions {
+  service = inject(AuctionService);
+  auction$: Observable<Auction[]> = this.service.getAuctions();
 
 }

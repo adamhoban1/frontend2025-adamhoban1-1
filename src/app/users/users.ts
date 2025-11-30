@@ -13,7 +13,6 @@ import { RouterModule } from '@angular/router';
 })
 export class Users {
   service = inject(UserService)
-  private datasource = inject(UserService);
   user$: Observable<User[]> = this.service.getUsers();
 
 }

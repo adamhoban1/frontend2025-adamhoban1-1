@@ -1,1 +1,11 @@
-<p>auctions works!</p>
+<p>auction list</p>
+
+@if (auction$ | async; as auctions) {
+  <ul>
+    @for (auction of auctions; track auction) {
+      <li>{{ auction.itemName }} {{ auction.currenthighestbid}}</li>
+    }
+  </ul>
+} @else {
+  <p>Loading auctions...</p>
+}
