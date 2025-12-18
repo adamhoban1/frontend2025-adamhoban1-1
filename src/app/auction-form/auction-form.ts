@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { Auction } from '../auctions/auction.interface';
 import { AuctionService } from '../auctions/auction.service';
 import { checkBidEndDate } from '../validators/checkBidEndDate';
+import { D } from '@angular/cdk/keycodes';
 
 @Component({
   selector: 'app-auction-form',
@@ -33,9 +34,9 @@ export class AuctionForm {
       console.log(this.auction()?.itemName || "no auction");
     }
     this.auctionForm = this.fb.group({
-      itemName: ['', [Validators.required, Validators.pattern(/^[a-zA-ZÀ-ÿ0-9' _-]+$/)]],
-      description: ['', Validators.minLength(1)],
-      startingbid: ['', [Validators.required, Validators.min(0)]],
+      itemName: ['', [Validators.required,Validators.minLength(3),Validators.maxLength(100), Validators.pattern(/^[a-zA-ZÀ-ÿ0-9' _-]+$/)]],
+      description: ['', [Validators.maxLength(500)]],
+      startingbid: ['', [Validators.required, Validators.min(0), Validators.max(1000000), Validators.pattern(/^\d+(\.\d{1,2})?$/)]],
       enddate: ['', [Validators.required, checkBidEndDate()]],
       sellerId: ['68f4e75b4bc66fd8978eee73', [Validators.required, Validators.minLength(24)]],
       status: ['open', [Validators.required, Validators.pattern(/^(open|closed)$/)]],
@@ -47,7 +48,9 @@ export class AuctionForm {
           itemName: auction.itemName,
           description: auction.description,
           startingbid: auction.startingbid,
-          enddate: auction.enddate
+          enddate: auction.enddate ? new Date(auction.enddate).toISOString().substring(0, 10) : '',
+          status: auction.status,
+          sellerId: auction.sellerId,
         });
       }
     });
@@ -57,10 +60,12 @@ export class AuctionForm {
     console.log("Auction form submitted");
     console.log(this.auctionForm.value);
     const currentAuction = this.auction();
+    const formValue = this.auctionForm.value;
+    formValue.description = formValue.description || '';
     if (!currentAuction || !currentAuction._id) {
-      this.createNewAuction(this.auctionForm.value as Auction)
+      this.createNewAuction(formValue as Auction)
     } else {
-      this.updateAuction(currentAuction._id, this.auctionForm.value as Auction)
+      this.updateAuction(currentAuction._id, formValue as Auction)
     }
   }
 
@@ -87,6 +92,15 @@ export class AuctionForm {
   }
   get itemName() {
     return this.auctionForm.get('itemName');
+  }
+  get description() {
+    return this.auctionForm.get('description');
+  }
+  get startingbid() {
+    return this.auctionForm.get('startingbid');
+  }
+  get enddate() {
+    return this.auctionForm.get('enddate');
   }
 
 

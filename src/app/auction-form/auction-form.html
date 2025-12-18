@@ -12,24 +12,60 @@
         @else if (itemName?.hasError('minlength')) {
             <mat-error>Item Name must be at least 3 chars </mat-error>
         }
+        @else if (itemName?.hasError('maxlength')) {
+            <mat-error>Item Name must be at most 100 chars </mat-error>
+        }
     </mat-form-field>
   </mat-card-content>
     <mat-card-content>
         <mat-form-field appearance="fill">
             <mat-label>Description</mat-label>
             <input matInput id="description" formControlName="description" matInput />
+            @if (description?.hasError('maxlength')) {
+                <mat-error>Description must be at most 500 chars </mat-error>
+            }
         </mat-form-field>
     </mat-card-content>
     <mat-card-content>
         <mat-form-field appearance="fill">
             <mat-label>Starting Bid</mat-label>
             <input matInput id="startingbid" type="number" formControlName="startingbid" matInput />
+            @if (!startingbid?.value) {
+                <mat-hint>Some helpful hint</mat-hint>
+            }
+            @if (startingbid?.hasError('required')) {
+                <mat-error>Required error</mat-error>
+            }
+            @else if (startingbid?.hasError('min')) {
+                <mat-error>Min value error</mat-error>
+            }
+            @else if (startingbid?.hasError('max')) {
+                <mat-error>Max value error</mat-error>
+            }
+            @else if (startingbid?.hasError('pattern')) {
+                <mat-error>Pattern error</mat-error>
+            }
         </mat-form-field>
     </mat-card-content>
     <mat-card-content>
         <mat-form-field appearance="fill">
             <mat-label>Auction End Date</mat-label>
             <input matInput id="enddate" type="date" formControlName="enddate" matInput />
+            @if (!auctionForm.get('enddate')?.value) {
+                <mat-hint>End date must be provided</mat-hint>
+            }
+            @if (auctionForm.get('enddate')?.hasError('required')) {
+                <mat-error>End date is required</mat-error>
+            }
+            @else if (auctionForm.get('enddate')?.hasError('invalidDate')) {
+                <mat-error>Invalid date</mat-error>
+            }
+            @else if (auctionForm.get('enddate')?.hasError('dateInPast')) {
+                <mat-error>End date must be in the future</mat-error>
+            }
+            @else if (auctionForm.get('enddate')?.hasError('dateTooFarInFuture')) {
+                <mat-error>End date is too far in the future</mat-error>
+            }
         </mat-form-field>
     </mat-card-content>
     <button mat-button [disabled]="auctionForm.invalid">Submit</button>

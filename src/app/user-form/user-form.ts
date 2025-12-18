@@ -36,20 +36,22 @@ export class userForm {
       console.log(this.user()?.username || "no user");
     }
     this.userForm = this.fb.group({
-      username: ['' , [Validators.required, Validators.minLength(1), Validators.pattern(/^[a-zA-ZÀ-ÿ0-9'_-]+$/)]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      phonenumber: ['', [Validators.required, Validators.pattern(/^08[3-9]\d{7}$/)]],
+      username: ['' , [Validators.required, Validators.minLength(3), Validators.maxLength(30), Validators.pattern(/^[a-zA-ZÀ-ÿ0-9'_-]+$/)]],
+      password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(64), Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/)]],
+      phonenumber: ['', [Validators.required, Validators.pattern(/^(?:\+353|0)87\d{7}$/)]],
       email: ['', [Validators.required, Validators.email]],
+      role: [''],
     });
 
     effect(() => {
       const user = this.user();
       if (user) {
         this.userForm.patchValue({
-          username: user.username,
-          password: user.password,
-          phonenumber: user.phonenumber,
-          email: user.email
+          username: user.username.trim(),
+          password: user.password.trim(),
+          phonenumber: user.phonenumber.trim(),
+          email: user.email.trim(),
+          role: user.role?.trim() ? user.role?.trim() : '',
         });
       }
     });
@@ -99,6 +101,16 @@ export class userForm {
   get username() {
     return this.userForm.get('username');
   }
+  get password() {
+    return this.userForm.get('password');
+  }
+  get phonenumber() {
+    return this.userForm.get('phonenumber');
+  }
+  get email() {
+    return this.userForm.get('email');
+  }
+  
     
 
   
