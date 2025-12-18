@@ -22,6 +22,11 @@
           <a  matButton color="primary"
           [routerLink]="['/auction-details', auction._id]">Details</a>
         </mat-card-content>
+        @if (isAuthenticated$ | async) {
+        <mat-card-actions>
+          <button mat-raised-button color="accent" [routerLink]="['/auction-details', auction._id]">Bid</button>
+        </mat-card-actions>
+        }
       </mat-card>
     }
 } @else {

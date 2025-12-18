@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthCustomService } from '../auth-custom.service';
 
 @Component({
   selector: 'app-auctions',
@@ -17,5 +18,7 @@ import { MatButtonModule } from '@angular/material/button';
 export class Auctions {
   service = inject(AuctionService);
   auction$: Observable<Auction[]> = this.service.getAuctions();
+  private auth = inject(AuthCustomService);
+  isAuthenticated$ = this.auth.isAuthenticated$;
 
 }
