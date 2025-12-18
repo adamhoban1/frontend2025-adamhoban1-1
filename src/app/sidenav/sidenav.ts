@@ -22,5 +22,10 @@ export class Sidenav {
   isAuthenticated$ = this.authService.isAuthenticated$
   isAdmin$ = this.authService.currentUser$.pipe(map(user => user?.role === 'admin'));
 
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+
 
 }

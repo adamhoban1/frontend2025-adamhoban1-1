@@ -11,6 +11,8 @@
     <a mat-list-item (click)="router.navigate(['/user-form']); drawer.close()">Create User</a>
     @if (!(isAuthenticated$ | async)){
     <a mat-list-item (click)="router.navigate(['/login']); drawer.close()">Log In</a>}
+    @if (isAuthenticated$ | async){
+      <a mat-list-item (click)="logout(); drawer.close()">Log Out</a>}
     </mat-nav-list>
   </mat-sidenav>
 
