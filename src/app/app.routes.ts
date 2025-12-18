@@ -12,8 +12,8 @@ import { adminGuard, authGuard } from './auth-guard';
 export const routes: Routes = [
     {path: '', component: Home},
     {path: 'home', redirectTo: '/'},
-    {path: 'user-list', component: Users},
-    {path: 'user-form', component: userForm},
+    {path: 'user-list', component: Users, canActivate: [adminGuard]},
+    {path: 'user-form', component: userForm, canActivate: [adminGuard]},
     {path: 'user-details/:id', canActivate: [adminGuard], component: UserDetailsComponent},
     {path: 'auctions', component: Auctions},
     {path: 'auction-form', component: AuctionForm, canActivate: [authGuard]},
