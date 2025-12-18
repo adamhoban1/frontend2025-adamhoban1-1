@@ -23,9 +23,23 @@
         <mat-icon>menu</mat-icon>
       </button>
       <span>Auction App</span>
-    </mat-toolbar>
-    @if (isAdmin$ | async){
+
+      <div>
+        <a mat-button (click)="router.navigate(['/home'])">Home</a>
+        <a mat-button (click)="router.navigate(['/auctions'])">Auctions</a>
+        @if (isAuthenticated$ | async){
+        <a mat-button (click)="router.navigate(['/auction-form'])">Create Auction</a>}
+        <a mat-button (click)="router.navigate(['/user-list'])">Users</a>
+        <a mat-button (click)="router.navigate(['/user-form'])">Create User</a>
+         @if (isAdmin$ | async){
         <mat-icon class="admin-icon" aria-label="Admin">admin_panel_settings</mat-icon>}
+        @if (!(isAuthenticated$ | async)){
+        <button mat-raised-button color="accent" (click)="router.navigate(['/login'])">Log In</button>}
+        @if (isAuthenticated$ | async){
+        <button mat-raised-button color="accent" (click)="logout()">Log Out</button>}
+      </div>
+        
+    </mat-toolbar>
 
     <div class="main-content">
       <router-outlet></router-outlet>
