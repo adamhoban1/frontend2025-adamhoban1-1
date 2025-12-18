@@ -9,10 +9,10 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
 import { Router } from '@angular/router';
+import { AuthCustomService } from '../auth-custom.service';
 import { Auction } from '../auctions/auction.interface';
 import { AuctionService } from '../auctions/auction.service';
 import { checkBidEndDate } from '../validators/checkBidEndDate';
-import { D } from '@angular/cdk/keycodes';
 
 @Component({
   selector: 'app-auction-form',
@@ -24,6 +24,7 @@ export class AuctionForm {
   private fb = inject(FormBuilder);
   private auctionService = inject(AuctionService);
   private router = inject(Router);
+  private authService = inject(AuthCustomService);
 
   auction = input<Auction | undefined>();
 
@@ -38,9 +39,21 @@ export class AuctionForm {
       description: ['', [Validators.maxLength(500)]],
       startingbid: ['', [Validators.required, Validators.min(0), Validators.max(1000000), Validators.pattern(/^\d+(\.\d{1,2})?$/)]],
       enddate: ['', [Validators.required, checkBidEndDate()]],
-      sellerId: ['68f4e75b4bc66fd8978eee73', [Validators.required, Validators.minLength(24)]],
+      // sellerId is set programmatically from the signed-in user's _id
+      sellerId: [''],
       status: ['open', [Validators.required, Validators.pattern(/^(open|closed)$/)]],
     });
+
+    // sellerId is system-set; keep it out of validation/UI state
+    this.auctionForm.get('sellerId')?.disable({ emitEvent: false });
+
+    // Keep sellerId in sync with the signed-in user
+    this.authService.currentUser$.subscribe(user => {
+      this.setSellerFromUser(user);
+    });
+
+    // Set initial sellerId if a user is already present
+    this.setSellerFromUser(this.authService.currentUser$.value);
     effect(() => {
       const auction = this.auction();
       if (auction) {
@@ -59,8 +72,14 @@ export class AuctionForm {
   onSubmit() {
     console.log("Auction form submitted");
     console.log(this.auctionForm.value);
+    const sellerId = this.resolveSellerId(this.authService.currentUser$.value);
+    if (!sellerId) {
+      console.error('No seller id available for current user.');
+      return;
+    }
     const currentAuction = this.auction();
-    const formValue = this.auctionForm.value;
+    const formValue = this.auctionForm.getRawValue();
+    formValue.sellerId = sellerId;
     formValue.description = formValue.description || '';
     if (!currentAuction || !currentAuction._id) {
       this.createNewAuction(formValue as Auction)
@@ -101,6 +120,18 @@ export class AuctionForm {
   }
   get enddate() {
     return this.auctionForm.get('enddate');
+  }
+
+  private resolveSellerId(user: any): string {
+    // With login fetching full user, _id should be present
+    return user?._id || '';
+  }
+
+  private setSellerFromUser(user: any) {
+    const sellerId = this.resolveSellerId(user);
+    if (sellerId) {
+      this.auctionForm.patchValue({ sellerId });
+    }
   }
 
 

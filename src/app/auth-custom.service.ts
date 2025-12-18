@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+import { BehaviorSubject, Observable, map, switchMap, catchError, of } from 'rxjs';
 import { environment } from '../environments/environment';
 import { User } from './users/user.interface';
 
@@ -45,16 +45,26 @@ export class AuthCustomService {
   private Uri = `${environment.apiUrl}`;
 
   public login(email: string, password: string): Observable<any> {
+    let expires = 0;
+    let payloadUser: any = null;
     return this.http
       .post<any>(`${this.Uri}/auth`, { email: email, password: password })
       .pipe(
         map((body) => {
           const payload = JSON.parse(atob(body.accessToken.split('.')[1]));
-          const expires = payload.exp *1000
+          payloadUser = payload;
+          expires = payload.exp * 1000;
           localStorage.setItem('token', body.accessToken);
-          localStorage.setItem('user', JSON.stringify(payload));
-          this.currentUser$.next(payload as User);
-        //  this.token$.next(body.accessToken);
+          return null;
+        }),
+        switchMap(() => this.http.get<User>(`${this.Uri}/users/email/${email}`)
+          .pipe(
+            catchError(() => of(payloadUser as User))
+          )
+        ),
+        map((user) => {
+          localStorage.setItem('user', JSON.stringify(user));
+          this.currentUser$.next(user as User);
           this.isAuthenticated$.next(true);
           this.startAuthenticateTimer(expires);
           return;
