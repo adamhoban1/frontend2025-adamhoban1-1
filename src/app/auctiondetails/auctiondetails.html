@@ -1,16 +1,23 @@
 @if (auction$ | async; as auction)
 {
 @if (!showForm) {
-    {{auction.itemName}}
-    {{auction.description}}
-    {{auction.startingbid}}
-    {{auction._id}}
+    <section class="auction-details">
+        <h2>{{auction.itemName}}</h2>
+        @if (auction.description) {
+            <p class="description">{{auction.description}}</p>
+        }
+            <div><span class="label">Starting Bid:</span> <span class="value">{{auction.startingbid}}</span></div>
+            <div><span class="label">Seller ID:</span> <span class="value">{{auction.sellerId}}</span></div>
+            <div><span class="label">Auction ID:</span> <span class="value">{{auction._id}}</span></div>
+    </section>
 }
 @else {
     <app-auction-form [auction]=auction></app-auction-form>
 }
 
-<button mat-flat-button color="error" (click)="deleteAuction()">delete</button>
-<button mat-flat-button (click)="editAuction()">edit</button>
+<div class="actions">
+    <button mat-flat-button color="error" (click)="deleteAuction()">Delete</button>
+    <button mat-flat-button (click)="editAuction()">Edit</button>
+</div>
 
 }
