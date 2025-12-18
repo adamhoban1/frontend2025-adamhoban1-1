@@ -7,6 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { Router, RouterOutlet } from "@angular/router";
 import { AuthCustomService } from '../auth-custom.service';
 import { AsyncPipe } from '@angular/common';
+import { map } from 'rxjs';
 
 
 @Component({
@@ -19,6 +20,7 @@ export class Sidenav {
   constructor(public router: Router) {}
   private authService = inject(AuthCustomService);
   isAuthenticated$ = this.authService.isAuthenticated$
+  isAdmin$ = this.authService.currentUser$.pipe(map(user => user?.role === 'admin'));
 
 
 }

@@ -22,6 +22,8 @@
       </button>
       <span>Auction App</span>
     </mat-toolbar>
+    @if (isAdmin$ | async){
+        <mat-icon class="admin-icon" aria-label="Admin">admin_panel_settings</mat-icon>}
 
     <div class="main-content">
       <router-outlet></router-outlet>
