@@ -54,6 +54,12 @@ updateUser(id: string, user: User): Observable<any> {
     else if (error.status === 500) {
       errorMessage = 'Internal Server Error (500): There was a problem with the server.';
     }
+    else if (error.status == 401 || error.status == 403) {
+
+        console.log('authorisation issue ' , error.status );
+         return throwError(() => new Error('You are not authorised for that action'));
+
+    }
     else if (error.error instanceof ErrorEvent) {
       errorMessage = `Client-side error: ${error.error.message}`;
     }

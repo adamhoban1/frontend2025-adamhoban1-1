@@ -5,9 +5,12 @@
     <mat-nav-list>
     <a mat-list-item (click)="router.navigate(['/home']); drawer.close()">Home</a><!-- Added drawer.close() to close the sidenav after navigation -->
     <a mat-list-item (click)="router.navigate(['/auctions']); drawer.close()">Auctions</a>
-    <a mat-list-item (click)="router.navigate(['/auction-form']); drawer.close()">Create Auction</a>
+    @if (isAuthenticated$ | async){
+    <a mat-list-item (click)="router.navigate(['/auction-form']); drawer.close()">Create Auction</a>}
     <a mat-list-item (click)="router.navigate(['/user-list']); drawer.close()">Users</a>
     <a mat-list-item (click)="router.navigate(['/user-form']); drawer.close()">Create User</a>
+    @if (!(isAuthenticated$ | async)){
+    <a mat-list-item (click)="router.navigate(['/login']); drawer.close()">Log In</a>}
     </mat-nav-list>
   </mat-sidenav>
 
