@@ -8,5 +8,12 @@ export interface Auction {
         highestBidderId?: string;
         enddate: Date;
         status: 'open' | 'closed';
+        bids?: Bid[];
 
+}
+
+export interface Bid {
+    userId?: string;
+    amount: number;
+    timestamp: Date;
 }
