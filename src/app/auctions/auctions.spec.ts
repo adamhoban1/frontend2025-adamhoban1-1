@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 
 import { Auctions } from './auctions';
 
@@ -8,7 +9,8 @@ describe('Auctions', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Auctions]
+      imports: [Auctions],
+      providers: [provideHttpClient()],
     })
     .compileComponents();
 
