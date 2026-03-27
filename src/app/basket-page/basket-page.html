@@ -1,0 +1,18 @@
+<h2>Basket</h2>
+
+@for (item of basket(); track item._id) {
+  <div class="basket-item">
+    <p>{{item.itemName}} - Current: €{{item.currenthighestbid || item.startingbid}}</p>
+    <label>Your bid
+      <input type="number" min="0.01" step="0.01" [ngModel]="bidAmountFor(item)" (ngModelChange)="setBidAmount(item, $event)"/>
+    </label>
+  </div>
+}
+
+<p>Total: €{{ total() }}</p>
+
+<button mat-raised-button color="accent" (click)="placeBid()">Bid On All Items</button>
+
+@if (bidMessage) {
+  <p>{{ bidMessage }}</p>
+}

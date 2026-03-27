@@ -15,6 +15,11 @@
     @if (!(isAuthenticated$ | async)){
     <a mat-list-item (click)="router.navigate(['/login']); drawer.close()">Log In</a>}
     @if (isAuthenticated$ | async){
+      <a mat-list-item (click)="router.navigate(['/basket']); drawer.close()" class="basket-link">
+        <mat-icon [matBadge]="basketItemCount()" matBadgePosition="before" matBadgeColor="accent" aria-label="Basket">shopping_basket</mat-icon>
+        <span>Basket</span>
+      </a>}
+    @if (isAuthenticated$ | async){
       <a mat-list-item (click)="logout(); drawer.close()">Log Out</a>}
     </mat-nav-list>
   </mat-sidenav>
@@ -41,6 +46,10 @@
         <mat-icon class="admin-icon" aria-label="Admin">admin_panel_settings</mat-icon>}
         @if (!(isAuthenticated$ | async)){
         <button mat-raised-button color="accent" (click)="router.navigate(['/login'])">Log In</button>}
+        @if (isAuthenticated$ | async){
+        <a mat-button (click)="router.navigate(['/basket'])" class="basket-link">
+          <mat-icon [matBadge]="basketItemCount()" matBadgePosition="before" matBadgeColor="accent" aria-label="Basket">shopping_basket</mat-icon>
+        </a>}
         @if (isAuthenticated$ | async){
         <button mat-raised-button color="accent" (click)="logout()">Log Out</button>}
       </div>

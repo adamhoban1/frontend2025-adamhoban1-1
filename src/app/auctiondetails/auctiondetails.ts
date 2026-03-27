@@ -11,6 +11,7 @@ import { Auction } from '../auctions/auction.interface';
 import { AuctionService } from '../auctions/auction.service';
 import { AuctionForm } from '../auction-form/auction-form';
 import { AuthCustomService } from '../auth-custom.service';
+import { BasketService } from '../basket-state';
 
 
 @Component({
@@ -20,6 +21,8 @@ import { AuthCustomService } from '../auth-custom.service';
   styleUrl: './auctiondetails.scss',
 })
 export class Auctiondetails {
+
+  constructor(private basketService: BasketService) {}
   private snackBar = inject(MatSnackBar);
   public dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
@@ -119,4 +122,8 @@ export class Auctiondetails {
       panelClass: ['error-snackbar']
     });
   }
+
+  addToBasket(item: Auction) {
+  this.basketService.addToBasket(item);
+}
 }
