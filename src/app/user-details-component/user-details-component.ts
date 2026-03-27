@@ -77,4 +77,18 @@ export class UserDetailsComponent {
       panelClass: ['error-snackbar']
     });
   }
+  makeAdmin() {
+    if (this.id) {
+      this.userService.makeAdmin(this.id).subscribe({
+        next: (res) => {
+          console.log('User promoted', res);
+          window.location.reload();
+        },
+        error: (err : Error) => {
+          console.error('Error making user admin:', err);
+          this.openErrorSnackbar('Error making user admin: ' + err.message);
+        }
+      });
+    }
+  }
 }

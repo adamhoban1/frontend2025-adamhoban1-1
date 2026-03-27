@@ -66,5 +66,11 @@ updateUser(id: string, user: User): Observable<any> {
     console.error(`Error occurred: ${errorMessage}`, error);
     return throwError(() => new Error(errorMessage));
   }
+  makeAdmin(userId: string){
+    return this.http.post(
+      `https://mhlbra2dkh.execute-api.eu-west-1.amazonaws.com/auctionLambda/${userId}`,
+      catchError(this.handleError)
+    );
+  }
 }
 

@@ -10,12 +10,20 @@ import { environment } from '../../environments/environment';
 export class AuctionService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/auctions`;
+  private bidUrl = `${environment.apiUrl}/bids`;
+  
 
   getAuctions(): Observable<Auction[]> {
     return this.http.get<Auction[]>(this.apiUrl).pipe(
       retry(3),
       catchError(this.handleError)
     )
+  }
+  placeBid(auctionId: string, userId: string, bidAmount: number): Observable<any> {
+    const bidData = { userId, amount: bidAmount };
+    return this.http.post(`${this.bidUrl}/${auctionId}`, bidData, { responseType: 'text' }).pipe(
+      catchError(this.handleError)
+    );
   }
 
   getAuctionById(id: string): Observable<Auction> {

@@ -40,7 +40,6 @@ export class userForm {
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(64), Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/)]],
       phonenumber: ['', [Validators.required, Validators.pattern(/^(?:\+353|0)87\d{7}$/)]],
       email: ['', [Validators.required, Validators.email]],
-      role: [''],
     });
 
     effect(() => {
@@ -51,7 +50,6 @@ export class userForm {
           password: user.password.trim(),
           phonenumber: user.phonenumber.trim(),
           email: user.email.trim(),
-          role: user.role?.trim() ? user.role?.trim() : '',
         });
       }
     });

@@ -5,12 +5,13 @@
     {{user.username}}
     {{user.email}}
     {{user._id}}
+    {{user.role}}
 }
 @else {
     <app-user-form [user]=user></app-user-form>
 }
 
-
+<button mat-flat-button color="primary" (click)="makeAdmin()">Make Admin</button>
 <button mat-flat-button color="error" (click)="deleteUser()">delete</button>
 <button mat-flat-button (click)="editUser()">edit</button>
 

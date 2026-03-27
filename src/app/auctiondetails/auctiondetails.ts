@@ -1,19 +1,21 @@
 import { Component,inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
-import { MatAnchor } from "@angular/material/button";
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Auction } from '../auctions/auction.interface';
 import { AuctionService } from '../auctions/auction.service';
 import { AuctionForm } from '../auction-form/auction-form';
+import { AuthCustomService } from '../auth-custom.service';
 
 
 @Component({
   selector: 'app-auctiondetails',
-  imports: [RouterModule, AsyncPipe, MatAnchor, AuctionForm],
+  imports: [RouterModule, AsyncPipe, FormsModule, MatButtonModule, AuctionForm],
   templateUrl: './auctiondetails.html',
   styleUrl: './auctiondetails.scss',
 })
@@ -23,9 +25,12 @@ export class Auctiondetails {
   private route = inject(ActivatedRoute);
   private auctionService = inject(AuctionService);
   private router = inject(Router);
+  private auth = inject(AuthCustomService);
+    isAuthenticated$ = this.auth.isAuthenticated$;
 
   id: string = "";
   showForm: boolean = false;
+  bidAmount: number | null = null;
   auction$: Observable<Auction> | undefined;
 
   ngOnInit(): void {
@@ -33,6 +38,47 @@ export class Auctiondetails {
     if (this.id) {
       this.auction$ = this.auctionService.getAuctionById(this.id);
     }
+  }
+
+  private getCurrentUserId(): string | null {
+    // Prefer the persisted authenticated user object and fall back to legacy userId storage.
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        const parsedUser = JSON.parse(storedUser) as { _id?: string };
+        if (parsedUser?._id) {
+          return parsedUser._id;
+        }
+      } catch {
+        // Ignore malformed local storage values and continue to fallback.
+      }
+    }
+
+    return localStorage.getItem('userId');
+  }
+
+  placeBid(): void {
+    if (this.id) {
+      const userId = this.getCurrentUserId();
+      if (userId) {
+        if (this.bidAmount !== null && this.bidAmount > 0) {
+          this.auctionService.placeBid(this.id, userId, this.bidAmount).subscribe({
+            next: () => {
+              this.router.navigateByUrl('/auctions');
+            },
+            error: (err) => {
+              console.error('Error placing bid:', err);
+              this.openErrorSnackbar('Error placing bid: ' + err.message);
+            }
+          });
+        } else {
+          this.openErrorSnackbar('Please enter a valid bid amount.');
+        }
+      } else {
+        this.openErrorSnackbar('You must be logged in to place a bid.');
+      }
+    }
+
   }
   deleteAuction() {
     this.openConfirmDeleteDialog();
@@ -73,6 +119,4 @@ export class Auctiondetails {
       panelClass: ['error-snackbar']
     });
   }
-
-
 }
